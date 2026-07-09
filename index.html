@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Master | iPhones Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIÁVEIS DE DESIGN --- */
+        :root {
+            --bg-principal: #0b0b0c;
+            --bg-card: #16161a;
+            --texto-claro: #f5f5f7;
+            --texto-mutado: #86868b;
+            --dourado-premium: #e3c99e;
+            --wpp-verde: #25d366;
+            --wpp-hover: #20ba56;
+        }
+
+        /* --- RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            padding-bottom: 60px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background-color: rgba(11, 11, 12, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #fff;
+            padding: 2px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--dourado-premium);
+            font-weight: 400;
+        }
+
+        nav a {
+            color: var(--texto-mutado);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-left: 30px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--texto-claro);
+        }
+
+        /* --- HERO (INTRODUÇÃO) --- */
+        .hero {
+            text-align: center;
+            padding: 90px 20px 60px 20px;
+            background: radial-gradient(circle at top, #1c1c24 0%, var(--bg-principal) 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            background: linear-gradient(180deg, #ffffff 0%, #b5b5b5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--texto-mutado);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* --- VITRINE --- */
+        .vitrine {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .grid-iphones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .card-iphone {
+            background-color: var(--bg-card);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+        }
+
+        .card-iphone:hover {
+            transform: translateY(-8px);
+            border-color: rgba(227, 201, 158, 0.3);
+        }
+
+        .iphone-imagem-wrapper {
+            background: linear-gradient(145deg, #1e1e24, #121215);
+            border-radius: 16px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .iphone-imagem-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        .card-iphone h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .caracteristicas {
+            color: var(--texto-mutado);
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 4px 8px;
+            border-radius: 10px;
+        }
+        
+        .tag-bateria {
+            background-color: rgba(37, 211, 102, 0.1);
+            color: #25d366;
+        }
+
+        .preco {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--texto-claro);
+            margin-bottom: 20px;
+        }
+
+        .btn-comprar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--wpp-verde);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            gap: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-comprar:hover {
+            background-color: var(--wpp-hover);
+        }
+
+        .btn-comprar svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            color: var(--texto-mutado);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-iphones { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            nav a { margin: 0 10px; }
+            .hero h1 { font-size: 2.3rem; }
+            .grid-iphones { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img class="logo-img" src="https://i.ibb.co/3mNfHQyC/image-3a805d.png" alt="Logo Apple Master">
+            <div class="logo">APPLE <span>MASTER</span></div>
+        </div>
+        <nav>
+            <a href="#vitrine">Estoque</a>
+            <a href="https://wa.me/5583991086647" target="_blank">Falar com Consultor</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>O seu próximo iPhone está aqui.</h1>
+        <p>Aparelhos selecionados, de procedência garantida e ótimas condições de saúde. Toque para garantir o seu no WhatsApp.</p>
+    </section>
+
+    <main class="vitrine" id="vitrine">
+        <div class="grid-iphones">
+            
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSopbqOB-9S6YCC__miuRGfrw2rZBkg_LYiA9En-RZwRg&s=10" alt="iPhone 13 Pro Max Dourado">
+                    </div>
+                    <h3>iPhone 13 Pro Max</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">128 GB</span>
+                        <span class="tag">Dourado</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 82%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 2.997,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2013%20Pro%20Max%20Dourado%20(Bateria%2082%)%20por%20R$%202.997,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459 1.59.589.668.213 1.277.183 1.758.11.536-.08 1.648-.674 1.88-1.326.233-.652.233-1.21.163-1.325-.07-.11-.256-.179-.536-.32z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt8K9DPcQ-TlrmLjotN1QXkJVAaTkrf2Kr8uwinOHvFw&s=10" alt="iPhone 15 Verde">
+                    </div>
+                    <h3>iPhone 15</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">128 GB</span>
+                        <span class="tag">Verde</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 100%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 2.949,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2015%20Verde%20(Bateria%20100%)%20por%20R$%202.949,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459 1.59.589.668.213 1.277.183 1.758.11.536-.08 1.648-.674 1.88-1.326.233-.652.233-1.21.163-1.325-.07-.11-.256-.179-.536-.32z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLG7NHb9XWiIr_eyYljHvMxYcbqlTV8roQyctn0kCW0g&s=10" alt="iPhone 14 Plus Vermelho">
+                    </div>
+                    <h3>iPhone 14 Plus</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">128 GB</span>
+                        <span class="tag">Vermelho</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 85%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 2.597,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2014%20Plus%20Vermelho%20(Bateria%2085%)%20por%20R$%202.597,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459(etc...)z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSFpXFeGO8GXgT8WtI4fgBAEw5WQbksOmqLpRi4euhiM2OwrJLz4f9gf_F7rUpuin_MsqC724Tv9nQgXSuI5LbKDjIA3cyMFfS4ee7nDBsHyN23i3LzE52k2m2Ss9QepKvycFhmyQU&usqp=CAc" alt="iPhone 14 Meia-Noite">
+                    </div>
+                    <h3>iPhone 14</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">128 GB</span>
+                        <span class="tag">Meia-Noite</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 83%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 2.297,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2014%20Meia-Noite%20(Bateria%2083%)%20por%20R$%202.297,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459 1.59.589.668.213 1.277.183 1.758.11.536-.08 1.648-.674 1.88-1.326.233-.652.233-1.21.163-1.325-.07-.11-.256-.179-.536-.32z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxcplkaAox0L59JSzVaySRKcc17qxUAApLARj7Eqy3iA&s=10" alt="iPhone 14 Azul">
+                    </div>
+                    <h3>iPhone 14</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">128 GB</span>
+                        <span class="tag">Azul</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 82%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 2.297,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2014%20Azul%20(Bateria%2082%)%20por%20R$%202.297,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459(etc...)z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb6FOIDohl4Lq2JhO_h6TniQTsFRvAYiilDGO1LTQyIA&s=10" alt="iPhone 13 Pro Max Dourado">
+                    </div>
+                    <h3>iPhone 13 Pro Max</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">128 GB</span>
+                        <span class="tag">Dourado</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 100%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 2.997,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2013%20Pro%20Max%20Dourado%20(Bateria%20100%)%20por%20R$%202.997,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459 1.59.589.668.213 1.277.183 1.758.11.536-.08 1.648-.674 1.88-1.326.233-.652.233-1.21.163-1.325-.07-.11-.256-.179-.536-.32z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAd1KlfUpRq-bRZsS6TRdmRyarUpQxa-CHdG_T4uFPow&s=10" alt="iPhone 15 Plus Preto">
+                    </div>
+                    <h3>iPhone 15 Plus</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">128 GB</span>
+                        <span class="tag">Preto</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 87%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 3.297,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2015%20Plus%20Preto%20(Bateria%2087%)%20por%20R$%203.297,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459 1.59.589.668.213 1.277.183 1.758.11.536-.08 1.648-.674 1.88-1.326.233-.652.233-1.21.163-1.325-.07-.11-.256-.179-.536-.32z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQY-ElkZFEJ9utrWM6NThRDrEwFRnsLt0yB2KBgYz_nGy8if9Qe6KxhJ-WRGp7FiphCX_lc4foXACDZk5h_llHWexHGOxrp0_mofZnvmNuapMO5VADr0TES5c4XJqEEyVvjLTZYow&usqp=CAc" alt="iPhone 16 Pro Titânio">
+                    </div>
+                    <h3>iPhone 16 Pro</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">256 GB</span>
+                        <span class="tag">Titânio</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 91%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 5.100,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2016%20Pro%20Titânio%20(Bateria%2091%)%20por%20R$%205.100,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459 1.59.589.668.213 1.277.183 1.758.11.536-.08 1.648-.674 1.88-1.326.233-.652.233-1.21.163-1.325-.07-.11-.256-.179-.536-.32z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQHyS5W882BZHpImBF44WBjUT3Zqj6erw380jescrnIewQ8r_Danns5idWA0mBhkCgWh-gSfG9oHUPeY_jnmj87LtMaUfmQOEbvb4vMNoCs0itpqlkEB3dVnWaY1BbG2C-MdFMNUQ&usqp=CAc" alt="iPhone 12 Preto">
+                    </div>
+                    <h3>iPhone 12</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">64 GB</span>
+                        <span class="tag">Preto</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 85%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 1.589,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2012%20Preto%20(Bateria%2085%)%20por%20R$%201.589,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459 1.59.589.668.213 1.277.183 1.758.11.536-.08 1.648-.674 1.88-1.326.233-.652.233-1.21.163-1.325-.07-.11-.256-.179-.536-.32z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBp51taX9PjU4fLwPwrBcpN7zBW8vSrpcwHfGShMlFiA&s=10" alt="iPhone 12 Azul">
+                    </div>
+                    <h3>iPhone 12</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">64 GB</span>
+                        <span class="tag">Azul</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 82%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 1.590,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2012%20Azul%20(Bateria%2082%)%20por%20R$%201.590,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459(etc...)z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkL6DwUiHfpRvOM2w3ddqB5iATdZ5GU8kqdH89J0Evig&s=10" alt="iPhone 8 Branco">
+                    </div>
+                    <h3>iPhone 8</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">64 GB</span>
+                        <span class="tag">Branco</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 92%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 650,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%208%20Branco%20(Bateria%2092%)%20por%20R$%20650,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459(etc...)z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBJi96Q81saFRNdzQZVBs682IyyVUvTutYMAVd_T8KrA&s=10" alt="iPhone 17 Pro Max Silver">
+                    </div>
+                    <h3>iPhone 17 Pro Max</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">512 GB</span>
+                        <span class="tag">Silver</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 100%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 7.949,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2017%20Pro%20Max%20Silver%20(Bateria%20100%)%20por%20R$%207.949,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459(etc...)z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1_zWK1PZBJ3VVL4dO8T_ymN54kQy_d6JefszSEHEFXw&s" alt="iPhone 14 Plus Azul">
+                    </div>
+                    <h3>iPhone 14 Plus</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">128 GB</span>
+                        <span class="tag">Azul</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria 82%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 2.597,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Tenho%20interesse%20no%20iPhone%2014%20Plus%20Azul%20(Bateria%2082%)%20por%20R$%202.597,00." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459(etc...)z"/></svg>
+                        Garantir pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-iphone">
+                <div>
+                    <div class="iphone-imagem-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt8K9DPcQ-TlrmLjotN1QXkJVAaTkrf2Kr8uwinOHvFw&s=10" alt="Novo iPhone">
+                    </div>
+                    <h3>Em breve...</h3>
+                    <div class="caracteristicas">
+                        <span class="tag">-- GB</span>
+                        <span class="tag">Cor</span>
+                        <span class="tag">Seminovo</span>
+                        <span class="tag tag-bateria">Bateria --%</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="preco">R$ 0.000,00</p>
+                    <a href="https://wa.me/5583991086647?text=Olá!%20Gostaria%20de%20saber%20mais%20detalhes%20sobre%20as%20novidades." target="_blank" class="btn-comprar">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.243 8.432 3.498 2.256 2.255 3.497 5.251 3.497 8.435 0 6.571-5.35 11.918-11.929 11.918-2.005-.001-3.973-.507-5.729-1.474L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.602-1.013-5.05-2.86-6.898-1.847-1.848-4.3-2.865-6.902-2.867-5.437 0-9.863 4.373-9.867 9.743-.001 1.71.457 3.382 1.328 4.873l-.991 3.62 3.714-.964zm11.335-5.226c-.279-.14-1.647-.812-1.903-.905-.256-.092-.443-.139-.63.14-.186.281-.722.905-.885 1.092-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.28-.017-.43.122-.569.126-.125.279-.325.419-.487.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.63-1.517-.863-2.078-.228-.547-.46-.473-.63-.481-.163-.008-.349-.01-.536-.01s-.488.07-.744.349c-.256.279-.977.953-.977 2.325s1.001 2.7 1.14 2.885c.14.186 1.968 3.005 4.767 4.211.665.287 1.185.459(etc...)z"/></svg>
+                        Consultar no WhatsApp
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Apple Master. Todos os direitos reservados.</p>
+        <p style="opacity: 0.4; margin-top: 5px;">Não possuímos afiliação direta com a Apple Inc.</p>
+    </footer>
+
+</body>
+</html>
